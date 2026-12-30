@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diego Martínez | Sistemas y Automatización</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070d18;
+      --bg-alt: #0d1626;
+      --card: #111c30;
+      --border: #1e2d47;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-hover: #0d9488;
+      --wa: #22c55e;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 13, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #042f2e;
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 68px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(20, 184, 166, 0.14), transparent 55%);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 50px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+
+    .hero p {
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Secciones */
+    section { padding: 64px 0; }
+    section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(20, 184, 166, 0.5);
+    }
+
+    .card-icon {
+      font-size: 26px;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .card ul li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Pasos */
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    /* Precios */
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(20, 184, 166, 0.08), var(--card));
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 12px 0 4px;
+      color: var(--text);
+    }
+
+    .price span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Formulario */
+    .contact-box {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* Botón flotante de WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--wa);
+      color: #052e16;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 20px;
+      border-radius: 99px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s;
+    }
+
+    .wa-float:hover { transform: scale(1.04); }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo"><span></span>Diego Martínez · Sistemas</a>
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#proyectos">Demos</a>
+          <a href="#precios">Planes</a>
+          <a href="#contacto" class="btn btn-primary" style="padding:8px 16px;">Cotizar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <span class="pill">Sin servidores · Sin rentas mensuales obligatorias</span>
+      <h1>Digitaliza tu consultorio o negocio dentro de tu propia cuenta de Google</h1>
+      <p>
+        Agendas médicas web, control de inventarios y automatizaciones hechas a medida.
+        Elimina el papel, evita citas empalmadas y conserva el control total de tus datos.
+      </p>
+      <div class="hero-actions">
+        <!-- REEMPLAZA 52XXXXXXXXXX por tu número de WhatsApp -->
+        <a class="btn btn-primary" href="https://wa.me/52XXXXXXXXXX?text=Hola%20Diego%2C%20me%20interesa%20una%20demo%20de%20tus%20sistemas." target="_blank" rel="noopener">
+          📲 Cotizar por WhatsApp
+        </a>
+        <a class="btn btn-outline" href="#proyectos">Ver Demos y Proyectos</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Servicios</h2>
+        <p>Soluciones prácticas listas para usar en celular, tablet y computadora.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">📅</span>
+          <h3>Agenda Médica Inteligente</h3>
+          <p>Ideal para médicos, dentistas, psicólogos, nutriólogos y clínicas.</p>
+          <ul>
+            <li>Directorio de pacientes sin duplicados</li>
+            <li>Calendario dinámico filtrable por médico</li>
+            <li>Bloqueo automático de horarios empalmados</li>
+            <li>Confirmaciones por Gmail y recordatorio WhatsApp</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-icon">📦</span>
+          <h3>Control de Almacén ZeroPaper</h3>
+          <p>Gestiona herramientas, refacciones o insumos sin depender de libretas.</p>
+          <ul>
+            <li>Entradas, salidas y requisiciones en tiempo real</li>
+            <li>Control de stock desde PC o celular</li>
+            <li>Base de datos propia en Google Sheets</li>
+            <li>Reportes claros para toma de decisiones</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-icon">⚙️</span>
+          <h3>Automatizaciones y Soporte</h3>
+          <p>Ahorra tiempo administrativo automatizando tareas repetitivas.</p>
+          <ul>
+            <li>Migración de Excel o listas de papel</li>
+            <li>Reportes y comprobantes automáticos en PDF</li>
+            <li>Configuración de cuenta de Google dedicada</li>
+            <li>Soporte técnico y mejoras bajo demanda</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-head">
+        <h2>¿Cómo funciona?</h2>
+        <p>En 3 pasos tu negocio queda operando en la nube de Google.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">Paso 1</div>
+          <h3>Diagnóstico y Demo</h3>
+          <p>Platicamos 10 minutos sobre tu operación y te muestro en vivo cómo funcionaría tu sistema.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Paso 2</div>
+          <h3>Instalación en tu Google</h3>
+          <p>Configuro la aplicación web, la base de datos y las alertas directamente en tu cuenta.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Paso 3</div>
+          <h3>Entrega y Capacitación</h3>
+          <p>Te entrego el acceso listo para PC, tablet y celular, y capacito a tu equipo en su uso diario.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAFOLIO / DEMOS -->
+  <section id="proyectos" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Proyectos Destacados</h2>
+        <p>Sistemas reales construidos y probados en operación.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill" style="margin-bottom:10px;">Consultorios</span>
+          <h3>Agenda Consultorio Médico</h3>
+          <p>Aplicación web responsiva conectada a Google Sheets, Google Calendar y Gmail. Permite administrar pacientes, agendar/reagendar sin empalmes y enviar recordatorios en un clic por WhatsApp.</p>
+        </div>
+        <div class="card">
+          <span class="pill" style="margin-bottom:10px;">Almacenes e Industria</span>
+          <h3>ToolCrib ZeroPaper</h3>
+          <p>Sistema web de control de almacén y requisiciones de material en la nube de Google, diseñado para eliminar formatos de papel y acelerar la trazabilidad de inventario.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section id="precios">
+    <div class="container">
+      <div class="section-head">
+        <h2>Planes de Referencia (MXN)</h2>
+        <p>Inversión transparente. Todos los datos quedan en tu propia cuenta de Google.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3>Implementación Única</h3>
+            <div class="price">$5,500 <span>MXN pago único</span></div>
+            <p>Ideal si no quieres mensualidades.</p>
+            <ul>
+              <li>Agenda o sistema base instalado</li>
+              <li>Google Calendar y correos automáticos</li>
+              <li>Capacitación básica de uso</li>
+              <li>Garantía de 30 días</li>
+            </ul>
+          </div>
+          <a href="#contacto" class="btn btn-outline" style="margin-top:20px;">Solicitar</a>
+        </div>
+
+        <div class="card price-card featured">
+          <div>
+            <span class="pill" style="margin-bottom:8px;">Más elegido</span>
+            <h3>Implementación + Soporte</h3>
+            <div class="price">$3,500 <span>+ $400/mes</span></div>
+            <p>Acompañamiento continuo y respaldo.</p>
+            <ul>
+              <li>Todo lo del plan Pago Único</li>
+              <li>Respaldo mensual de datos</li>
+              <li>Soporte técnico por WhatsApp</li>
+              <li>Ajustes menores incluidos</li>
+            </ul>
+          </div>
+          <a href="#contacto" class="btn btn-primary" style="margin-top:20px;">Empezar ahora</a>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3>Recepcionista IA (Próximamente)</h3>
+            <div class="price">A medida</div>
+            <p>Automatización 24/7 en WhatsApp.</p>
+            <ul>
+              <li>Respuestas automáticas con IA</li>
+              <li>Consulta de horarios en tiempo real</li>
+              <li>Agendado directo en tu hoja</li>
+              <li>Ideal para alto volumen de mensajes</li>
+            </ul>
+          </div>
+          <a href="#contacto" class="btn btn-outline" style="margin-top:20px;">Pedir informes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Solicita tu demo sin compromiso</h2>
+        <p>Déjame tus datos y me pongo en contacto contigo por WhatsApp o correo.</p>
+      </div>
+      <div class="card contact-box">
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="nombre">Nombre completo *</label>
+              <input id="nombre" type="text" placeholder="Ej. Dr. Juan Pérez" required>
+            </div>
+            <div class="field">
+              <label for="negocio">Tipo de negocio *</label>
+              <select id="negocio" required>
+                <option value="Consultorio médico">Consultorio médico</option>
+                <option value="Clínica / Dental / Psicología">Clínica / Dental / Psicología</option>
+                <option value="Almacén / Taller / Negocio">Almacén / Taller / Negocio</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="telefono">WhatsApp *</label>
+              <input id="telefono" type="tel" placeholder="10 dígitos" required>
+            </div>
+            <div class="field">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" type="email" placeholder="opcional@correo.com">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="mensaje">¿Qué necesitas automatizar?</label>
+            <textarea id="mensaje" rows="3" placeholder="Cuéntame brevemente qué te gustaría mejorar..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Enviar por WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Diego Martínez · Sistemas & Automatización · Matamoros, Tamaulipas</p>
+      <!-- REEMPLAZA el # con la URL de tu página de Facebook -->
+      <p style="margin-top:6px;">
+        <a href="#" target="_blank" rel="noopener">Facebook</a> ·
+        <a href="https://wa.me/52XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a class="wa-float" href="https://wa.me/52XXXXXXXXXX?text=Hola%20Diego%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20interesa%20informaci%C3%B3n." target="_blank" rel="noopener">
+    💬 WhatsApp
+  </a>
+
+  <script>
+    // 1. REEMPLAZA por tu número de WhatsApp (52 + 10 dígitos)
+    const MI_WHATSAPP = '528682440122';
+
+    // 2. PEGA AQUÍ la URL /exec de tu Google Apps Script
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwXrBLhlEUFmRYXNa9mAQKT_KcUpHNa_RwiLEYLdZJD0bT6euBAnhMEqTLJ5s_kBx6/exec';
+
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      const textoOriginal = btn.textContent;
+
+      const datos = {
+        nombre: document.getElementById('nombre').value.trim(),
+        negocio: document.getElementById('negocio').value,
+        telefono: document.getElementById('telefono').value.trim(),
+        correo: document.getElementById('correo').value.trim(),
+        mensaje: document.getElementById('mensaje').value.trim()
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      // Guardar en Google Sheets (no-cors evita bloqueos del navegador al enviar desde GitHub Pages)
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+      } catch (err) {
+        console.error('Error al registrar en Sheets:', err);
+      }
+
+      // Abrir WhatsApp con el mensaje listo
+      const texto = encodeURIComponent(
+        `Hola Diego, solicito información desde tu página web:\n` +
+        `• Nombre: ${datos.nombre}\n` +
+        `• Negocio: ${datos.negocio}\n` +
+        `• WhatsApp: ${datos.telefono}\n` +
+        `• Correo: ${datos.correo || 'N/A'}\n` +
+        `• Necesidad: ${datos.mensaje || 'Demo general'}`
+      );
+      window.open(`https://wa.me/${MI_WHATSAPP}?text=${texto}`, '_blank');
+
+      this.reset();
+      btn.disabled = false;
+      btn.textContent = '¡Enviado! Te contactamos pronto';
+      setTimeout(() => { btn.textContent = textoOriginal; }, 3500);
+    });
+  </script>
+</body>
+</html>
